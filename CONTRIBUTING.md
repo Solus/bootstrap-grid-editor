@@ -23,7 +23,7 @@ A monorepo (npm workspaces) with a shared, framework-free core and two frontends
 Frontends **call** `core`'s functions; they never re-implement its logic. Edits
 are span-based descriptions produced by `core` and applied by the frontend —
 surgical, preserving the user's source byte-for-byte outside the edited span.
-See [`PLAN.md`](./PLAN.md) for the full picture and [`CLAUDE.md`](./CLAUDE.md)
+See [`docs/PLAN.md`](./docs/PLAN.md) for the full picture and [`CLAUDE.md`](./CLAUDE.md)
 for the working agreement.
 
 ## Setup

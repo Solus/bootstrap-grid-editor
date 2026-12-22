@@ -1,4 +1,7 @@
-# Follow-ups
+# Backlog
+
+Called `FOLLOW-UPS.md` until 22 December 2026: code comments that say "FOLLOW-UPS §x"
+mean section x here.
 
 Open questions, deferred decisions, and known gaps found while doing
 session 1. Nothing here is broken *today* — the suites are green and the

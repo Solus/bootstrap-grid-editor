@@ -10,9 +10,10 @@ extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/it
 (or see [`packages/app-extension`](./packages/app-extension/README.md) for the
 listing).
 
-See [`PLAN.md`](./PLAN.md) for the architecture and build sequence,
+See [`docs/STATUS.md`](./docs/STATUS.md) for where the project stands,
+[`docs/PLAN.md`](./docs/PLAN.md) for the architecture and build sequence,
 [`CLAUDE.md`](./CLAUDE.md) for the working agreement, and
-[`FOLLOW-UPS.md`](./FOLLOW-UPS.md) for open questions and known gaps.
+[`docs/BACKLOG.md`](./docs/BACKLOG.md) for open questions and known gaps.
 
 ## Layout
 

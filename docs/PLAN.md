@@ -69,7 +69,7 @@ details.
 > are in `packages/core/src/types.ts`. `role`, precomputed `title`/`hint`,
 > `CondRegion`/`CondBranch`, and `RowNode.items` below do **not** exist yet
 > (they are computed on demand by `core` functions, not stored on nodes).
-> See `FOLLOW-UPS.md` §1.1–1.2 for the open decisions.
+> See `BACKLOG.md` §1.1–1.2 for the open decisions.
 
 ```ts
 type Breakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
@@ -187,7 +187,7 @@ session is checked only when every box under it is.
 
   Delivered on `main`: core lifted, 157-case Vitest suite green, standalone
   app at parity, plus a Playwright suite for the interactive surface. Open
-  questions and deferred decisions are logged in `FOLLOW-UPS.md`.
+  questions and deferred decisions are logged in `BACKLOG.md`.
 
 - [x] **Session 2 — parser swap (with the green tests as the safety net)**
 
@@ -215,15 +215,15 @@ session is checked only when every box under it is.
           flattened to preserve behavior (no test weakened).
   - [x] **Decisions to finalize (deferred from Session 1)**
     - [x] **`CondRegion` shape** → **deferred** to its own session
-          (`FOLLOW-UPS.md` §1.2). Control flow is flattened for the swap,
+          (`BACKLOG.md` §1.2). Control flow is flattened for the swap,
           preserving the `~unreliable` pill; modelling `CondRegion` and the
           `@if/@else` frontend behavior is a UX decision made deliberately
           later, not bundled into the parser swap.
-    - [x] **The insulation-principle rule** → **reworded** (`FOLLOW-UPS.md`
+    - [x] **The insulation-principle rule** → **reworded** (`BACKLOG.md`
           §1.1): frontends *call* core's pure functions and never
           re-implement them; the model is not enriched. Updated in
           `CLAUDE.md` and `PLAN.md`.
-  - [x] **Guarded the main risk — span fidelity** (`FOLLOW-UPS.md` §1.4).
+  - [x] **Guarded the main risk — span fidelity** (`BACKLOG.md` §1.4).
     - [x] Added core-level span-semantics tests (mutation-checked: a broken
           `contentEnd` mapping fails 11 tests in `core`).
     - [x] Gated on `npm run test:all` (177 unit + 51 e2e) — the browser
@@ -231,7 +231,7 @@ session is checked only when every box under it is.
 
   *Done when.* The Angular-backed parser is in place; the 157-case suite and
   the Playwright suite both pass; `CondRegion` and the insulation rule are
-  resolved (in code and in `FOLLOW-UPS.md`); any intentional behavior change
+  resolved (in code and in `BACKLOG.md`); any intentional behavior change
   is documented with new tests. *Out of scope:* the extension (Session 3)
   and enrichment (Session 4+).
 
@@ -278,7 +278,7 @@ session is checked only when every box under it is.
      canvas) is guarded; **Resync** pulls the buffer back into the canvas.
   8. **The buffer is the only source of truth, and the canvas is pulled back
      to it whenever they could disagree** (added after the seam hardening —
-     FOLLOW-UPS §7.4/§7.5/§9.4). Three rules follow from it: the canvas
+     BACKLOG §7.4/§7.5/§9.4). Three rules follow from it: the canvas
      *follows* an external change by default rather than parking (it holds no
      unsaved state of its own, so following can't lose work); after each apply
      the settled buffer is compared with what those edits describe, and
@@ -309,8 +309,8 @@ session is checked only when every box under it is.
         persist" cue (the "press Ctrl+S to save" toast); reverse caret-sync
         (editor cursor → canvas selection). **Not done, deliberately
         deferred:** trimming the webview bundle (it still ships
-        `@angular/compiler` — load time is acceptable; FOLLOW-UPS §7.1).
-  - Post-Session-3 hardening (FOLLOW-UPS, all resolved): `@if`/`@else`/
+        `@angular/compiler` — load time is acceptable; BACKLOG §7.1).
+  - Post-Session-3 hardening (BACKLOG, all resolved): `@if`/`@else`/
         `@else if`/`*ngIf` modeled as toggleable conditional regions
         (in-row, in-column, top-level); cross-engine e2e (Firefox/WebKit);
         VS Code wiring tests; boot-time element-id contract (§4.2); fill

@@ -1,6 +1,6 @@
 # CLAUDE.md — project guide
 
-Read `PLAN.md` first — it is the source of truth for architecture, the
+Read `docs/PLAN.md` first — it is the source of truth for architecture, the
 `GridModel`, domain rules, and the build sequence. `CONTRIBUTING.md` covers
 setup and the test layers in full. This file is the quick project reference.
 
@@ -11,7 +11,7 @@ standalone web app and a VS Code extension. Treat the prototype as the
 **reference implementation** — port its logic, don't reinvent it. When behavior
 is unclear, the prototype's behavior is the spec.
 
-## Non-negotiable boundaries (see PLAN.md "Non-negotiables")
+## Non-negotiable boundaries (see docs/PLAN.md "Non-negotiables")
 - `packages/core` imports **no DOM and no VS Code** APIs. Ever. If a function
   needs the DOM or `vscode`, it lives in a frontend.
 - Frontends **call `core`'s functions; they never re-implement its logic**
@@ -45,7 +45,7 @@ is unclear, the prototype's behavior is the spec.
 
 ## Releasing a version
 Releases are cut from **git tags**; CI builds and publishes artifacts on a `v*`
-tag (see `PLAN.md` → CI/CD). To cut a version:
+tag (see `docs/PLAN.md` → CI/CD). To cut a version:
 1. Make sure `main` is green and up to date.
 2. Bump the version in **`packages/app-extension/package.json`** (the `.vsix`
    version comes from here). Semver: patch/minor/major.
@@ -61,9 +61,9 @@ Do **not** hand-build and commit the `.vsix` or the HTML — artifacts never go 
 the repo. If a release build fails, fix forward and tag a new patch; don't reuse
 or move a published tag.
 
-## Follow-ups → `FOLLOW-UPS.md`
+## Follow-ups → `docs/BACKLOG.md`
 Record open questions, deferred decisions, latent bugs, and verification gaps in
-`FOLLOW-UPS.md` — the durable backlog we review and implement from. Each entry
+`docs/BACKLOG.md` — the durable backlog we review and implement from. Each entry
 says *what it is*, *why it matters*, and *a suggested direction*; tag it
 `[decide]` / `[verify]` / `[chore]` under the right section. Verify every
 file:line reference against the tree before writing it in.
@@ -75,12 +75,4 @@ number stable so references elsewhere still resolve; the full rationale lives in
 git history. The top of the file stays the *live* backlog — open items only.
 
 ## Current status
-Sessions 1–3 complete and released: shared-core library, parser on
-`@angular/compiler`, and the VS Code extension with CI/CD. `@if`/`@else`/
-`@else if` and `*ngIf` are first-class toggleable conditional regions. Since
-then: a canvas-editing robustness pass, the class-convention feature, token-level
-class edits (`FOLLOW-UPS.md` §10.1), and the prerequisites for Marketplace /
-Open VSX publication (manifest, licence, listing, guarded CI publish steps) —
-publishing itself is pending external setup. Next up (not started): Session 4
-enrichment — resolving i18n keys, component tags, and `formControlName` from the
-user's project.
+See `docs/STATUS.md`: what is released, what is next, and gotchas.
